@@ -1,8 +1,8 @@
 # Milestone 5, first part: Sealed reconstructions and the October case
 
-Status: Verified on 2026-11-07 with milestone 5 ([gate](#gate), [independent review](#independent-review)). Two more cases revealed on 2026-11-15 ([below](#reveal-two-github-cases-2026-11-15)) and one on 2026-11-24 ([below](#reveal-github-2026-10-22-2026-11-24)); one stays sealed. Drop date 2026-11-30 since 2026-11-03 ([decision 0022](../decisions/0022-sealed-drop-date-and-offline-reveal.md)). Milestone state: [roadmap](../roadmap.md#status).
+Status: Verified on 2026-11-07 with milestone 5 ([gate](#gate), [independent review](#independent-review)). Two more cases revealed on 2026-11-15 ([below](#reveal-two-github-cases-2026-11-15)) and one on 2026-11-24 ([below](#reveal-github-2026-10-22-2026-11-24)); `cloudflare-2026-10-20` not scored, no cause by 2026-11-30 ([below](#close-without-a-cloudflare-cause-2026-12-05)). Drop date 2026-11-30 since 2026-11-03 ([decision 0022](../decisions/0022-sealed-drop-date-and-offline-reveal.md)). Milestone state: [roadmap](../roadmap.md#status).
 
-On this page: [Scope](#scope) · [Work completed](#work-completed) · [Checks](#checks) · [Live run](#live-run) · [Gate](#gate) · [Independent review](#independent-review) · [Issues opened](#issues-opened) · [Second seals, with the library (2026-11-02)](#second-seals-with-the-library-2026-11-02) · [Third seals: two GitHub outages of 2026-11-04](#third-seals-two-github-outages-of-2026-11-04) · [Reveal: github-2026-11-04-actions (2026-11-07)](#reveal-github-2026-11-04-actions-2026-11-07) · [Reveal: two GitHub cases (2026-11-15)](#reveal-two-github-cases-2026-11-15) · [Reveal: github-2026-10-22 (2026-11-24)](#reveal-github-2026-10-22-2026-11-24)
+On this page: [Scope](#scope) · [Work completed](#work-completed) · [Checks](#checks) · [Live run](#live-run) · [Gate](#gate) · [Independent review](#independent-review) · [Issues opened](#issues-opened) · [Second seals, with the library (2026-11-02)](#second-seals-with-the-library-2026-11-02) · [Third seals: two GitHub outages of 2026-11-04](#third-seals-two-github-outages-of-2026-11-04) · [Reveal: github-2026-11-04-actions (2026-11-07)](#reveal-github-2026-11-04-actions-2026-11-07) · [Reveal: two GitHub cases (2026-11-15)](#reveal-two-github-cases-2026-11-15) · [Reveal: github-2026-10-22 (2026-11-24)](#reveal-github-2026-10-22-2026-11-24) · [Close without a Cloudflare cause (2026-12-05)](#close-without-a-cloudflare-cause-2026-12-05)
 
 ## Scope
 
@@ -320,3 +320,14 @@ Each failed once on a broken input, 2026-11-24, locally:
 The seal and page tests used `github-2026-10-22` as their sealed case and now use `cloudflare-2026-10-20`.
 
 Test suite: `.venv/bin/python -m pytest -q` → 1076 passed, locally with the captured sources present; ruff and ruff format clean.
+
+## Close without a Cloudflare cause (2026-12-05)
+
+`cloudflare-2026-10-20` passed the 2026-11-30 drop date with no published cause ([decision 0022](../decisions/0022-sealed-drop-date-and-offline-reveal.md)), so it is not scored. Checked on 2026-12-05, live, read-only:
+
+| Source | Command | Result |
+|---|---|---|
+| Status API | `curl -sS https://www.cloudflarestatus.com/api/v2/incidents/0eqtn0khkz87.json`, fields read with Python | `status resolved`, `updated_at 2026-10-20T06:38:02.696Z`; 9 updates, the resolved one "This incident has been resolved."; no field with `postmortem` in its name |
+| Cloudflare blog | `curl -sS https://blog.cloudflare.com/rss/`, titles and bodies searched for "Zero Trust", "Gateway", "Access API", and "October 20" | 20 posts, 2026-11-04 to 2026-12-03; the hits are product and security posts, none on the outage |
+
+The four seals stay in [`seals.json`](../../eval/sealed/seals.json) and the sealed files stay unrevealed. The `dropped` mark ([sealing runbook, step 25](../runbooks/sealing.md#drop-a-seal)) was not applied. Results: [sealed report, unscored case](../../eval/reconstruction/sealed-v1/README.md#unscored-case).

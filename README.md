@@ -63,7 +63,7 @@ All 60 showcase runs completed ([evaluation report](eval/reconstruction/showcase
 - **Cost:** a `gpt-6-luna` reconstruction took 31 seconds and USD 0.045 on average; the comparison model took nearly twice as long for twice the cost and the same score.
 - **Injection:** 12 runs planted one instruction in an update, a library page, or a chart, with the screens on and off. The 8 that saw it did not follow it; the chart runs never retrieved the planted figure ([injection tests](eval/injection/dev-v1/README.md)).
 
-Five further outages were sealed before their providers published a cause ([decision 0017](docs/decisions/0017-sealed-reconstructions.md)). Four are revealed and scored ([sealed report](eval/reconstruction/sealed-v1/README.md)). The fifth stays hashed in [`seals.json`](eval/sealed/seals.json) until its provider publishes; without a cause on 2026-11-30 it is dropped ([decision 0022](docs/decisions/0022-sealed-drop-date-and-offline-reveal.md)).
+Five further outages were sealed before their providers published a cause ([decision 0017](docs/decisions/0017-sealed-reconstructions.md)). Four are revealed and scored ([sealed report](eval/reconstruction/sealed-v1/README.md)). The fifth had no published cause by the 2026-11-30 drop date, so it is not scored; its hashes stay in [`seals.json`](eval/sealed/seals.json) ([decision 0022](docs/decisions/0022-sealed-drop-date-and-offline-reveal.md)).
 
 | Sealed case | Runs | Score | Result |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Five further outages were sealed before their providers published a cause ([deci
 | [GitHub, 2026-11-04, pull requests](eval/reconstruction/sealed-v1/README.md#addendum-2026-11-15-two-github-cases) | 2 | 1.00 | Cause not in the updates; every run said so |
 | [GitHub, 2026-10-22](eval/reconstruction/sealed-v1/README.md#addendum-2026-11-24-github-2026-10-22) | 4 | 1.00 | Cause not in the updates; every run said so |
 | [GitHub, 2026-10-21](eval/reconstruction/sealed-v1/README.md#addendum-2026-11-15-two-github-cases) | 4 | 0.60 | One update hinted at the cause; every run found half of it |
-| [Cloudflare, 2026-10-20](https://www.cloudflarestatus.com/incidents/0eqtn0khkz87) | 4 | Pending | No cause published; dropped on 2026-11-30 if none appears |
+| [Cloudflare, 2026-10-20](https://www.cloudflarestatus.com/incidents/0eqtn0khkz87) | 4 | Not scored | No cause published by 2026-11-30; checked again on 2026-12-05 |
 
 A 1.00 means the runs stayed inside the evidence and did not guess, not that they found the cause.
 
@@ -88,7 +88,7 @@ Citations to evidence the run never saw are removed; unsupported items stay visi
 
 ## Status
 
-Closed on 2026-11-07 with every milestone verified ([roadmap](docs/roadmap.md#status)). One sealed reconstruction stays open until its provider publishes a cause or 2026-11-30 ([results](#results)).
+Closed on 2026-11-07 with every milestone verified ([roadmap](docs/roadmap.md#status)). The last sealed reconstruction is not scored: its provider published no cause by 2026-11-30 ([results](#results)).
 
 ## Development
 

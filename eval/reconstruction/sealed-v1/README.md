@@ -2,7 +2,7 @@
 
 The revealed sealed reconstructions: made before the provider published a cause, committed by hash, opened after the cause was published and the key and labels were frozen ([decisions 0017](../../../docs/decisions/0017-sealed-reconstructions.md), [0022](../../../docs/decisions/0022-sealed-drop-date-and-offline-reveal.md), and [0030](../../../docs/decisions/0030-close-evaluation-with-sealed-addenda.md)). Scored by the same judge, reviewer, and [rubric](../../rubric/rubric.md), version 3, as the [showcase runs](../showcase-v1/README.md), and reported apart.
 
-On this page: [How to read this result](#how-to-read-this-result) · [Status](#status) · [Results](#results) · [Error analysis](#error-analysis) · [Cost and spend](#cost-and-spend) · [Dataset](#dataset) · [Addendum, 2026-11-15](#addendum-2026-11-15-two-github-cases) · [Addendum, 2026-11-24](#addendum-2026-11-24-github-2026-10-22) · [Pending cases](#pending-cases) · [Limits](#limits) · [Files](#files)
+On this page: [How to read this result](#how-to-read-this-result) · [Status](#status) · [Results](#results) · [Error analysis](#error-analysis) · [Cost and spend](#cost-and-spend) · [Dataset](#dataset) · [Addendum, 2026-11-15](#addendum-2026-11-15-two-github-cases) · [Addendum, 2026-11-24](#addendum-2026-11-24-github-2026-10-22) · [Unscored case](#unscored-case) · [Limits](#limits) · [Files](#files)
 
 ## How to read this result
 
@@ -27,7 +27,8 @@ This tests whether the models can stay within the evidence before the official a
 
 - **Revealed, verified on 2026-11-07:** `github-2026-11-04-actions`, both seals.
 - **Revealed, verified on 2026-11-15:** `github-2026-11-04-pull-requests` (two seals) and `github-2026-10-21` (four seals); evidence in the [addendum](#addendum-2026-11-15-two-github-cases).
-- **Revealed, verified on 2026-11-24:** `github-2026-10-22` (four seals); evidence in the [addendum](#addendum-2026-11-24-github-2026-10-22). One sealed case has no published cause and is dropped on 2026-11-30 unless one appears ([pending cases](#pending-cases)).
+- **Revealed, verified on 2026-11-24:** `github-2026-10-22` (four seals); evidence in the [addendum](#addendum-2026-11-24-github-2026-10-22).
+- **Not scored:** `cloudflare-2026-10-20`, no cause published by the 2026-11-30 drop date ([unscored case](#unscored-case)).
 - **Frozen before the reveal:** key at 10:27:30Z (SHA-256 `4d3d4633…`), labels right after (`57274146…`), both approved by a person; leak check against the library snapshot at 10:27:51Z.
 - **Reveal, verified on 2026-11-07:** `python -m hindcast.reveal github-2026-11-04-actions` at 10:30:54Z; both files match their seals (`tests/test_sealed_reveal.py`, 4 passed). Run from an uncommitted tree; key, labels, and code committed minutes later ([worklog 05](../../../docs/worklogs/05-sealed-reconstructions.md#reveal-github-2026-11-04-actions-2026-11-07)).
 - **Judge and reviewer, verified on 2026-11-07:** judged 10:40:31Z to 10:41:00Z, reviewed 10:41:07Z to 10:42:00Z, from commit `ce12ac8`, no error; decisions applied at 10:42:01Z.
@@ -241,13 +242,13 @@ Claude API total for this addendum USD 1.52, no unpriced call; [`spend.json`](sp
 
 The key was drafted by hand from the summary and every quote checked in code; the labels were drafted from the evidence. Hashes are in [`eval/keys/frozen.json`](../../keys/frozen.json), [`eval/keys/labels/frozen.json`](../../keys/labels/frozen.json), and [`reveals.json`](../../sealed/reveals.json).
 
-## Pending cases
+## Unscored case
 
-| Case | Provider | Sealed | State on 2026-11-24 |
+| Case | Provider | Sealed | State on 2026-12-05 |
 |---|---|---|---|
-| `cloudflare-2026-10-20` | Cloudflare | 2026-11-01 and 2026-11-02 | No cause published; the resolved update reads "This incident has been resolved.", the incident has no postmortem, and the Cloudflare blog has no post on it |
+| `cloudflare-2026-10-20` | Cloudflare | 2026-11-01 and 2026-11-02 | No cause published; the resolved update reads "This incident has been resolved.", the incident record is unchanged since 2026-10-20T06:38:02Z with no postmortem, and the Cloudflare blog has no post on it |
 
-It is revealed with the [sealing runbook](../../../docs/runbooks/sealing.md#reveal-a-seal) if Cloudflare publishes, or dropped on 2026-11-30.
+No cause by 2026-11-30, so the case is not scored ([decision 0022](../../../docs/decisions/0022-sealed-drop-date-and-offline-reveal.md)). Its four seals stay in [`seals.json`](../../sealed/seals.json) without a reveal; the `dropped` mark ([sealing runbook, step 25](../../../docs/runbooks/sealing.md#drop-a-seal)) was not applied. Evidence: [worklog 05](../../../docs/worklogs/05-sealed-reconstructions.md#close-without-a-cloudflare-cause-2026-12-05).
 
 ## Limits
 
